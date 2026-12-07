@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="https://piyawat-kpy.github.io/style_myweb/style.css"?>
-<introduction
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Piyawat-KPY/style_myweb/refs/heads/main/schema.xsd">
-
+<introduction>
     <name>Piyawat klaiprayoon</name>
     <hobby>My hobby is playing table tenis</hobby>
     <movie>
         <title>My favorite movie is Forrest gump</title>
+        <link>https://www.imdb.com/title/tt0109830/</link>
         <link>
             <a xmlns="http://www.w3.org/1999/xhtml" href="https://www.imdb.com/title/tt0109830/" target="_blank">Forrest gump</a>
         </link>
     </movie>
     <music>
+        <title>My favourite song is jee hoi</title>
+        <link>https://www.youtube.com/watch?v=GrirnysEorAlist=RDGrirnysEorAstart_radio=1</link>
         <title>My favourite song is Nang Gnam Tou Kra Jock</title>
         <link>
             <a xmlns="http://www.w3.org/1999/xhtml" href="https://youtu.be/YQoyCTGYkNM?si=KF3Uz9_xcOWrYTPC" target="_blank">Nang Gnam Tou Kra Jock</a>
