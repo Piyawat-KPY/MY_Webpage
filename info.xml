@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/css" href="https://piyawat-kpy.github.io/style_myweb/style.css"?>
-<introduction>
+<introduction
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Piyawat-KPY/style_myweb/refs/heads/main/schema.xsd">
+
     <name>Piyawat klaiprayoon</name>
     <hobby>My hobby is playing table tenis</hobby>
     <movie>
