@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Process</title>
+</head>
+<body>
+    <h2>Enter values</h2>
+    <form id="calculation-form" action="cgi-bin/process.py" method="post">
+        <label>X: <input type="number" name="x" required></label><br><br>
+        <label>Y: <input type="number" name="y" required></label><br><br>
+        <button type="submit">Calculate</button>
+    </form>
+    <section id="result" hidden>
+        <h3>Result</h3>
+        <p><b>X:</b> <span id="result-x"></span></p>
+        <p><b>Y:</b> <span id="result-y"></span></p>
+        <p><b>(X + Y):</b> <span id="result-total"></span></p>
+    </section>
+    <script>
+        const form = document.getElementById("calculation-form");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const response = await fetch(form.action, {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(new FormData(form))
+            });
+            const data = await response.json();
+
+            document.getElementById("result-x").textContent = data.x;
+            document.getElementById("result-y").textContent = data.y;
+            document.getElementById("result-total").textContent = data.total;
+//            document.getElementById("result-file-count").textContent = data.file_count;
+            result.hidden = false;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Counter</title>
+</head>
+<body>
+    <h2>Files in this project</h2>
+
+    <section id="result" hidden>
+        <p><b>Total files:</b> <span id="count"></span></p>
+        <ol id="file-list"></ol>
+    </section>
+
+    <p id="error"></p>
+
+    <script>
+        async function showFiles() {
+            try {
+                const response = await fetch("files.txt");
+                if (!response.ok) {
+                    throw new Error("files.txt not found (status " + response.status + ")");
+                }
+                const text = await response.text();
+
+                // แยกทีละบรรทัด ตัดบรรทัดว่างและตัว files.txt เองออก
+                const files = text.split("\n")
+                    .map(line => line.trim())
+                    .filter(line => line !== "" && line !== "files.txt");
+
+                document.getElementById("count").textContent = files.length;
+
+                const list = document.getElementById("file-list");
+                for (const name of files) {
+                    const item = document.createElement("li");
+                    item.textContent = name;
+                    list.appendChild(item);
+                }
+                document.getElementById("result").hidden = false;
+            } catch (err) {
+                document.getElementById("error").textContent = "Error: " + err.message;
+            }
+        }
+
+        showFiles();
+    </script>
+</body>
+</html>
