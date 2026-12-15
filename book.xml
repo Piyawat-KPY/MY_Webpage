@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book   id="BK-01" 
+        lang="th" 
+        category="programming" 
+        available="true">
+
+  <title lang="th">The good book</title>
+  <author id="A-01" 
+          role="main">bob bayou</author>
+  <price currency="THB" 
+         discount="10">450</price>
+</book>
