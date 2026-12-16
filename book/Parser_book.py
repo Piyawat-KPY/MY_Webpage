@@ -1,6 +1,6 @@
 import xml.etree.ElementTree as ET
 
-tree = ET.parse("book.xml")
+tree = ET.parse("book/book.xml")
 book = tree.getroot()
 
 print(book.get("id"))           
